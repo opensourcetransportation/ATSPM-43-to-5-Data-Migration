@@ -298,6 +298,7 @@ public class ConfigurationMigrationService : IConfigurationMigrationService
             _cancellationToken.ThrowIfCancellationRequested();
             if (!existingDevices.TryGetValue(device.DeviceIdentifier, out var existingDevice))
             {
+                device.LoggingEnabled = false;
                 newDevices.Add(device);
                 continue;
             }
@@ -317,7 +318,6 @@ public class ConfigurationMigrationService : IConfigurationMigrationService
                 existingDevice.LocationId = device.LocationId;
                 existingDevice.DeviceType = device.DeviceType;
                 existingDevice.Ipaddress = device.Ipaddress;
-                existingDevice.LoggingEnabled = device.LoggingEnabled;
                 existingDevice.DeviceStatus = device.DeviceStatus;
                 _deviceRepository.Update(existingDevice);
                 updated++;
@@ -364,7 +364,6 @@ public class ConfigurationMigrationService : IConfigurationMigrationService
         Compare(nameof(Device.LocationId), existing.LocationId, incoming.LocationId);
         Compare(nameof(Device.DeviceType), existing.DeviceType, incoming.DeviceType);
         Compare(nameof(Device.Ipaddress), existing.Ipaddress, incoming.Ipaddress);
-        Compare(nameof(Device.LoggingEnabled), existing.LoggingEnabled, incoming.LoggingEnabled);
         Compare(nameof(Device.DeviceStatus), existing.DeviceStatus, incoming.DeviceStatus);
         return changes;
 
